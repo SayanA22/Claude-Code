@@ -83,9 +83,9 @@ button.ghost:hover{color:var(--fg);background:var(--raised)}
 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .todo{display:flex;align-items:center;gap:14px;padding:12px 4px;min-height:56px;border-top:1px solid var(--line)}
 .todo:first-child{border-top:0}
-.todo input{appearance:none;width:26px;height:26px;flex:none;border:1.5px solid var(--muted);border-radius:8px;display:grid;place-content:center;cursor:pointer;margin:0;background:none;transition:all .15s}
-.todo input:checked{background:var(--accent);border-color:var(--accent)}
-.todo input:checked::after{content:"";width:6px;height:11px;border:solid var(--accent-fg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.todo input[type=checkbox]{appearance:none;width:26px;height:26px;flex:none;border:1.5px solid var(--muted);border-radius:8px;display:grid;place-content:center;cursor:pointer;margin:0;background:none;transition:all .15s}
+.todo input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.todo input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid var(--accent-fg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .todo .t{flex:1;min-width:0;overflow-wrap:anywhere;outline:none;border-radius:6px;padding:2px 4px;margin:-2px -4px}
 .todo .t:focus{box-shadow:0 0 0 2px var(--accent-soft);background:var(--raised)}
 .todo.done .t{color:var(--muted);text-decoration:line-through}
@@ -145,6 +145,37 @@ ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .wx-fields .row button{flex:none}
 .wx-note{color:var(--muted);font-size:.8rem;margin:0}
 .edit-only{display:none!important}.editing .edit-only{display:grid!important}.editing .row.edit-only{display:flex!important}.editing .wx-fields.edit-only{display:flex!important}
+
+/* Weekend planner */
+select{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;min-width:0}
+select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:var(--raised);border:1px solid var(--line);border-radius:18px}
+.days button{border:0;background:none;min-height:54px;padding:6px 4px;border-radius:14px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.25}
+.days button b{font:600 1rem var(--font-display);color:inherit}
+.days button span{font-size:.72rem}
+.days button[aria-pressed=true]{background:rgba(255,255,255,.16);color:var(--fg)}
+.sect{margin:4px 0 -6px;font:600 .72rem var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sect span{text-transform:none;letter-spacing:0;font-weight:400}
+.blk{align-items:flex-start;padding:12px 4px}
+.blk input[type=checkbox]{margin-top:1px}
+.blk-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.blk-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:24px}
+.blk-time{color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums}
+.tba-in{width:88px;min-height:32px;padding:2px 10px;border-radius:99px;border:1px dashed var(--accent);background:var(--accent-soft);color:var(--accent);font-size:16px;font-weight:600;text-align:center}
+.tag{--c:#b8accb;display:inline-flex;align-items:center;font:600 .68rem var(--font-body);letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:99px;color:var(--c);border:1px solid var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:var(--raised);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.pri{display:inline-flex;align-items:center;font:700 .66rem var(--font-body);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--accent);color:var(--accent-fg)}
+.blk.edit{flex-direction:column;align-items:stretch;gap:10px}
+.blk.edit .line{display:flex;gap:10px;min-width:0}
+.blk.edit .time-in{flex:none;width:42%}
+.blk-actions{display:flex;align-items:center;gap:6px}
+.blk-actions .sp{flex:1}
+.blk-actions button{min-height:44px;min-width:44px;padding:6px 12px;font-size:.95rem}
+.blk-actions button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+.blk-actions button:disabled{opacity:.35}
+.wk-add{grid-template-columns:1fr 1fr;gap:10px;padding-top:6px;border-top:1px solid var(--line)}
+.wk-add .wide{grid-column:1/-1}
+.wk-pri-l{display:flex;align-items:center;gap:10px;min-height:48px}
+.wk-pri-l input{width:22px;height:22px;accent-color:var(--accent)}
 
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right,0px));
   background:rgba(21,15,40,.72);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border-top:1px solid var(--line)}
@@ -257,6 +288,27 @@ nav button[aria-current=page]{color:var(--accent);background:var(--accent-soft)}
       <textarea id="notes" aria-label="Notes" placeholder="Jot something down."></textarea>
     </section>
   </section>
+  <!-- WEEKEND -->
+  <section class="view" id="v-weekend" aria-label="Weekend planner" hidden>
+    <div class="top"><div><p class="eyebrow">Dec 4 – 7</p><h1>Weekend</h1></div></div>
+    <div class="days" id="wk-days" role="group" aria-label="Day"></div>
+    <section class="card" id="wk-card">
+      <div class="card-head"><h2 id="wk-title"></h2><button class="ghost" type="button" id="wk-edit">Edit</button></div>
+      <div class="progress" aria-hidden="true"><i id="wk-bar"></i></div>
+      <p class="sub" id="wk-sum" style="margin:-6px 0 0"></p>
+      <p class="sect">Daily <span>· repeats every day</span></p>
+      <ul id="wk-daily"></ul>
+      <p class="sect">Schedule</p>
+      <ul id="wk-list"></ul>
+      <form class="wk-add edit-only" id="wk-form">
+        <input type="text" id="wk-time" placeholder="Time (blank = TBA)" aria-label="Time" autocomplete="off">
+        <select id="wk-cat" aria-label="Category"></select>
+        <input class="wide" type="text" id="wk-task" placeholder="New block, e.g. Math review" aria-label="New block" autocomplete="off">
+        <label class="wk-pri-l"><input type="checkbox" id="wk-pri"> Priority</label>
+        <button class="primary" type="submit">Add block</button>
+      </form>
+    </section>
+  </section>
 </main>
 
 <nav aria-label="Main">
@@ -265,11 +317,48 @@ nav button[aria-current=page]{color:var(--accent);background:var(--accent-soft)}
     <li><button type="button" data-go="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12l2 2 4-4"/></svg>Tasks</button></li>
     <li><button type="button" data-go="habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg>Habits</button></li>
     <li><button type="button" data-go="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Notes</button></li>
+    <li><button type="button" data-go="weekend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Weekend</button></li>
   </ul>
 </nav>
 
 <script>
 const $ = id => document.getElementById(id);
+/* Weekend planner data */
+const WK_CATS = {DECA:"#ff7a6b",HOSA:"#f58ad2",School:"#7fb2ff",Spanish:"#ffd166",Hackathon:"#b79cff",Fitness:"#6fdcc0",Event:"#e3dcf2"};
+const WK_PRI = ["DECA","HOSA"];
+const uid = () => Math.random().toString(36).slice(2,9);
+const blk = (time, task, cat, pri=false) => ({id:uid(), time, task, cat, pri:pri||WK_PRI.includes(cat), done:false});
+const weekendSeed = () => ({
+  tab:"fri", seen:"",
+  daily:[
+    {id:"am", time:"AM", task:"AM weights, 10–15 min: push-ups, squats, lunges, plank", cat:"Fitness"},
+    {id:"pm", time:"PM", task:"PM weights, 10 min: light core and stretching before bed", cat:"Fitness"}
+  ],
+  days:{
+    fri:{label:"Fri", name:"Friday", date:"Dec 4", iso:"2026-12-04", checks:{}, blocks:[
+      blk("Night","PM weights, then sleep","Fitness")]},
+    sat:{label:"Sat", name:"Saturday", date:"Dec 5", iso:"2026-12-05", checks:{}, blocks:[
+      blk("8:00–8:45","English homework","School"),
+      blk("9:00–9:45","HOSA practice questions","HOSA"),
+      blk("TBA","Basketball games, Buda Johnson tournament","Event"),
+      blk("Between/after games","HUGS catch up, 45 min","School"),
+      blk("5:55 PM","DECA role-play: 2 full timed rounds","DECA"),
+      blk("Evening","Spanish presentation study, 30 min","Spanish")]},
+    sun:{label:"Sun", name:"Sunday", date:"Dec 6", iso:"2026-12-06", checks:{}, blocks:[
+      blk("9:00–10:00","HOSA timed practice test + review misses","HOSA"),
+      blk("10:15–11:00","Math review","School"),
+      blk("11:15–12:00","Business class catch up","School"),
+      blk("Afternoon","Spanish presentation practice out loud, 30 min","Spanish"),
+      blk("Afternoon","Leftover HUGS","School"),
+      blk("5:25 PM","DECA light review: glossary quiz + 1 polished role-play, no new content","DECA"),
+      blk("6:30 PM","Hackathon prep: set up GitHub, sketch Drive Tracker screens on paper, NO project code","Hackathon"),
+      blk("Night","Early bed","Fitness")]},
+    mon:{label:"Mon", name:"Monday", date:"Dec 7", iso:"2026-12-07", checks:{}, blocks:[
+      blk("All day","DECA Districts 🏆","Event",true),
+      blk("5:35 PM","Light HOSA review","HOSA")]}
+  }
+});
+
 const DEFAULT = {
   todos:[{t:"Plan the week",d:false},{t:"Reply to one overdue message",d:false},{t:"20 minute walk",d:true}],
   event:{name:"New Year",date:"2027-01-01"},
@@ -277,17 +366,19 @@ const DEFAULT = {
   notes:"",
   links:[{n:"Calendar",u:"https://calendar.google.com"},{n:"Mail",u:"https://mail.google.com"},{n:"Drive",u:"https://drive.google.com"},{n:"Claude",u:"https://claude.ai"}],
   tab:"home",
-  weather:null
+  weather:null,
+  weekend:weekendSeed()
 };
 let S;
 try{ S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem("my-day"))||{}) }catch(e){ S = structuredClone(DEFAULT) }
+if(!S.weekend || !S.weekend.days || !S.weekend.daily) S.weekend = weekendSeed();
 const save = () => { try{ localStorage.setItem("my-day", JSON.stringify(S)) }catch(e){} };
 const key = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const el = (tag, props={}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e };
 let filter = "all", editLinks = false, editCount = false;
 
 /* Navigation: one screen per tab */
-const TABS = ["home","tasks","habits","notes"];
+const TABS = ["home","tasks","habits","notes","weekend"];
 function show(name){
   if(!TABS.includes(name)) name = "home";
   TABS.forEach(t => { $("v-"+t).hidden = t!==name });
@@ -406,6 +497,90 @@ $("link-form").onsubmit = e => { e.preventDefault();
   if(!n.trim()||!u) return; if(!/^https?:\/\//i.test(u)) u = "https://"+u;
   S.links.push({n:n.trim(),u}); $("link-in").value=""; save(); renderLinks() };
 
+/* Weekend planner */
+let editWk = false;
+const wkDay = () => S.weekend.days[S.weekend.tab];
+const wkChip = cat => { const t = el("span",{className:"tag",textContent:cat}); t.style.setProperty("--c", WK_CATS[cat]||"#b8accb"); return t };
+
+function wkViewRow(item, isDone, setDone){
+  const cb = el("input",{type:"checkbox",checked:isDone,ariaLabel:"Done: "+item.task});
+  cb.onchange = () => { setDone(cb.checked); save(); renderWeekend() };
+  const meta = el("div",{className:"blk-meta"});
+  if(item.time==="TBA"){
+    // TBA times are edited right in the list
+    const t = el("input",{type:"text",className:"tba-in",value:"TBA",placeholder:"TBA",autocomplete:"off",enterKeyHint:"done",ariaLabel:"Set a time for "+item.task});
+    t.onfocus = () => t.select();
+    t.onkeydown = e => { if(e.key==="Enter") t.blur() };
+    t.onchange = () => { item.time = t.value.trim() || "TBA"; save(); renderWeekend() };
+    meta.append(t);
+  } else if(item.time){
+    meta.append(el("span",{className:"blk-time",textContent:item.time}));
+  }
+  meta.append(wkChip(item.cat));
+  if(item.pri) meta.append(el("span",{className:"pri",textContent:"Priority"}));
+  return el("li",{className:"todo blk"+(isDone?" done":"")}, cb, el("div",{className:"blk-body"}, meta, el("span",{className:"t",textContent:item.task})));
+}
+
+function wkEditRow(item, list, i, daily){
+  const time = el("input",{type:"text",className:"time-in",value:item.time||"",placeholder:daily?"Time":"TBA",ariaLabel:"Time",autocomplete:"off"});
+  time.onchange = () => { item.time = time.value.trim() || (daily ? item.time : "TBA"); time.value = item.time; save() };
+  const cat = el("select",{ariaLabel:"Category"});
+  Object.keys(WK_CATS).forEach(c => cat.append(el("option",{value:c,textContent:c,selected:c===item.cat})));
+  cat.onchange = () => { item.cat = cat.value; if(!daily && WK_PRI.includes(cat.value)) item.pri = true; save(); renderWeekend() };
+  const task = el("input",{type:"text",value:item.task,ariaLabel:"Task",autocomplete:"off"});
+  task.onchange = () => { const v = task.value.trim(); if(v) item.task = v; else task.value = item.task; save() };
+  const rows = [el("div",{className:"line"}, time, cat), task];
+  if(!daily){
+    const pri = el("button",{type:"button",textContent:"Priority",ariaPressed:!!item.pri});
+    pri.onclick = () => { item.pri = !item.pri; save(); renderWeekend() };
+    const move = (dir, label, glyph) => { const b = el("button",{type:"button",textContent:glyph,ariaLabel:label,disabled:i+dir<0||i+dir>=list.length});
+      b.onclick = () => { [list[i],list[i+dir]] = [list[i+dir],list[i]]; save(); renderWeekend() }; return b };
+    const del = el("button",{type:"button",textContent:"×",ariaLabel:"Delete "+item.task});
+    del.onclick = () => { list.splice(i,1); save(); renderWeekend() };
+    rows.push(el("div",{className:"blk-actions"}, pri, el("span",{className:"sp"}), move(-1,"Move up","↑"), move(1,"Move down","↓"), del));
+  }
+  return el("li",{className:"todo blk edit"}, ...rows);
+}
+
+function renderWeekend(){
+  const wk = S.weekend, d = wkDay();
+  const tabs = $("wk-days"); tabs.replaceChildren();
+  ["fri","sat","sun","mon"].forEach(k => {
+    const x = wk.days[k];
+    const b = el("button",{type:"button"}, el("b",{textContent:x.label}), el("span",{textContent:x.date}));
+    b.setAttribute("aria-pressed", k===wk.tab);
+    b.onclick = () => { wk.tab = k; save(); renderWeekend() };
+    tabs.append(b);
+  });
+  $("wk-card").classList.toggle("editing", editWk);
+  $("wk-edit").textContent = editWk ? "Done" : "Edit";
+  $("wk-title").textContent = `${d.name}, ${d.date}`;
+
+  const dl = $("wk-daily"); dl.replaceChildren();
+  wk.daily.forEach((t,i) => dl.append(editWk ? wkEditRow(t, wk.daily, i, true)
+    : wkViewRow(t, !!d.checks[t.id], v => { d.checks[t.id] = v })));
+  const ul = $("wk-list"); ul.replaceChildren();
+  d.blocks.forEach((b,i) => ul.append(editWk ? wkEditRow(b, d.blocks, i, false)
+    : wkViewRow(b, b.done, v => { b.done = v })));
+  if(!d.blocks.length) ul.append(el("li",{},el("p",{className:"empty",textContent:"No blocks yet. Tap Edit to add one."})));
+
+  const total = wk.daily.length + d.blocks.length;
+  const done = wk.daily.filter(t => d.checks[t.id]).length + d.blocks.filter(b => b.done).length;
+  $("wk-bar").style.width = (total ? done/total*100 : 0) + "%";
+  $("wk-sum").textContent = `${done} of ${total} done`;
+}
+$("wk-edit").onclick = () => { editWk = !editWk; renderWeekend() };
+Object.keys(WK_CATS).forEach(c => $("wk-cat").append(el("option",{value:c,textContent:c,selected:c==="School"})));
+$("wk-cat").onchange = () => { $("wk-pri").checked = WK_PRI.includes($("wk-cat").value) };
+$("wk-form").onsubmit = e => { e.preventDefault();
+  const task = $("wk-task").value.trim(); if(!task) return;
+  wkDay().blocks.push(blk($("wk-time").value.trim() || "TBA", task, $("wk-cat").value, $("wk-pri").checked));
+  $("wk-time").value = ""; $("wk-task").value = ""; $("wk-pri").checked = WK_PRI.includes($("wk-cat").value);
+  save(); renderWeekend(); };
+// open on today's tab the first time the app is opened each day during the weekend
+{ const today = key(new Date()), m = ["fri","sat","sun","mon"].find(k => S.weekend.days[k].iso===today);
+  if(m && S.weekend.seen!==today){ S.weekend.tab = m; S.weekend.seen = today } }
+
 /* Weather (Open-Meteo: free, no key) */
 const WMO = c => c===0?["Clear","clear"]:c<=2?["Partly cloudy","partly"]:c===3?["Overcast","cloud"]:c<=48?["Fog","fog"]:c<=57?["Drizzle","rain"]:c<=67?["Rain","rain"]:c<=77?["Snow","snow"]:c<=82?["Showers","rain"]:c<=86?["Snow showers","snow"]:["Thunderstorm","storm"];
 const ICON = {
@@ -510,7 +685,7 @@ function renderUp(){
 
 tick(); setInterval(()=>{ tick(); renderUp() }, 15000);
 document.addEventListener("visibilitychange", () => { if(!document.hidden){ tick(); renderCount(); renderHabits(); loadWeather(); loadUpcoming() } });
-renderTodos(); renderCount(); renderHabits(); renderLinks(); renderWeather(); loadWeather(); renderUp(); loadUpcoming(); show(S.tab);
+renderTodos(); renderCount(); renderHabits(); renderLinks(); renderWeekend(); renderWeather(); loadWeather(); renderUp(); loadUpcoming(); show(S.tab);
 
 if("serviceWorker" in navigator){ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})) }
 </script>
